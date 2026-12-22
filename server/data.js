@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import usage from '../data/service-usage.json' with { type: 'json' };
 
 export function cleanUsage(input) {
   if (!Array.isArray(input)) throw new Error('Usage data must be an array');
@@ -37,7 +37,7 @@ export function cleanUsage(input) {
   return { records, quality };
 }
 
-export const dataset = cleanUsage(JSON.parse(readFileSync(new URL('../data/service-usage.json', import.meta.url), 'utf8')));
+export const dataset = cleanUsage(usage);
 
 function summarize(rows) {
   const requests = rows.reduce((sum, r) => sum + r.requests, 0);

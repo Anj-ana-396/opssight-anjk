@@ -1,20 +1,11 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { dataset, getOverview } from './data.js';
+import { overviewHandler } from './overview-route.js';
 
 const app = express();
 const root = fileURLToPath(new URL('../', import.meta.url));
-app.get('/api/overview', (req, res) => {
-  const { service = '', from = '', to = '', search = '' } = req.query;
-  const validDate = d => !d || (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) &&
-    Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d);
-  if (![service, from, to, search].every(v => typeof v === 'string') ||
-      !validDate(from) || !validDate(to) || (from && to && from > to)) {
-    return res.status(400).json({ error: 'Invalid filters or date range.' });
-  }
-  res.json({ ...getOverview(dataset.records, { service, from, to, search }), quality: dataset.quality });
-});
+app.get('/api/overview', overviewHandler);
 
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(resolve(root, 'dist')));

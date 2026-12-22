@@ -13,6 +13,10 @@ npm run dev
 
 Open http://localhost:3000. The single server hosts both the API and the page. Set `PORT` to use another port.
 
+## Deploy to Vercel
+
+Import the repository into Vercel with the Vite preset. The included `vercel.json` sets the build command to `npm run build` and output directory to `dist`. The `api/overview.js` entry serves the same overview handler as the local Express server. Ensure `data/service-usage.json` is committed. After deployment, open `/api/overview` on the deployment URL to verify the JSON response.
+
 `npm test` runs the data-handling tests. `npm run build` creates the production frontend in `dist`. To serve it, set `NODE_ENV=production` and run `npm start`.
 
 ## Data and API
